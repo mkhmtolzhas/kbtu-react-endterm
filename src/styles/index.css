@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/roboto-slab';
+@import './tokens.css';
+
+@theme inline {
+  --color-primary: var(--nx-primary);
+  --color-on-primary: var(--nx-on-primary);
+  --color-primary-hover: var(--nx-primary-hover);
+  --color-bg: var(--nx-bg);
+  --color-surface: var(--nx-surface);
+  --color-subtle: var(--nx-subtle);
+  --color-border: var(--nx-border);
+  --color-text: var(--nx-text);
+  --color-muted: var(--nx-muted);
+  --color-focus: var(--nx-focus);
+  --color-success: var(--nx-success);
+  --color-warning: var(--nx-warning);
+  --color-danger: var(--nx-danger);
+  --color-info: var(--nx-info);
+  --color-success-soft: var(--nx-success-soft);
+  --color-warning-soft: var(--nx-warning-soft);
+  --color-danger-soft: var(--nx-danger-soft);
+  --color-info-soft: var(--nx-info-soft);
+  --shadow-card: var(--nx-shadow);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto Slab Variable', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-text;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--nx-focus);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

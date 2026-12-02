@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function unchanged(field) {
+      return request.resource.data[field] == resource.data[field];
+    }
+
+    function stringOfLength(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function validProfile(d) {
+      return d.keys().hasOnly(['email', 'displayName', 'createdAt'])
+        && d.email is string
+        && stringOfLength(d.displayName, 1, 40)
+        && d.createdAt is timestamp;
+    }
+
+    function validSnapshot(s) {
+      return s is map
+        && s.keys().hasOnly(['title', 'coverImage', 'format', 'genres', 'episodes', 'duration', 'season', 'seasonYear', 'status'])
+        && stringOfLength(s.title, 1, 300)
+        && s.coverImage is string
+        && s.genres is list;
+    }
+
+    function validEntry(d, animeId) {
+      return d.keys().hasOnly(['animeId', 'snapshot', 'status', 'watched', 'score', 'notes', 'reminder', 'createdAt', 'updatedAt'])
+        && d.animeId is int && string(d.animeId) == animeId
+        && validSnapshot(d.snapshot)
+        && d.status in ['planning', 'watching', 'completed', 'paused', 'dropped']
+        && d.watched is int && d.watched >= 0 && d.watched <= 5000
+        && (d.score == null || (d.score is int && d.score >= 1 && d.score <= 10))
+        && d.notes is string && d.notes.size() <= 1000
+        && d.reminder is bool
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function validPlan(d) {
+      return d.keys().hasOnly(['settings', 'result', 'startDate', 'generatedAt', 'savedAt'])
+        && d.settings is map
+        && d.settings.dailyMinutes is int && d.settings.dailyMinutes >= 15 && d.settings.dailyMinutes <= 600
+        && d.settings.weekdays is list && d.settings.weekdays.size() >= 1 && d.settings.weekdays.size() <= 7
+        && d.settings.priority is list
+        && d.result is map
+        && d.result.kind in ['caughtUp', 'never', 'nothingBehind']
+        && d.result.days is list && d.result.days.size() <= 120
+        && d.startDate is string;
+    }
+
+    function validActivity(d) {
+      return d.keys().hasOnly(['type', 'animeId', 'title', 'details', 'at'])
+        && d.type in ['episodeLogged', 'statusChanged', 'planSaved', 'entryAdded', 'entryRemoved']
+        && (d.animeId == null || d.animeId is int)
+        && (d.title == null || stringOfLength(d.title, 0, 300))
+        && d.details is map
+        && d.at == request.time;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && validProfile(request.resource.data);
+      allow update: if isOwner(uid) && validProfile(request.resource.data) && unchanged('email') && unchanged('createdAt');
+
+      match /watchlist/{animeId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && validEntry(request.resource.data, animeId);
+        allow update: if isOwner(uid) && validEntry(request.resource.data, animeId) && unchanged('createdAt');
+      }
+
+      match /plans/{planId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && planId == 'current' && validPlan(request.resource.data);
+      }
+
+      match /activity/{activityId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validActivity(request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
