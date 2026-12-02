@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+.env
+.env.*
+!.env.example
+.vercel/
+.firebase/
+*.log
+.DS_Store
+.claude/settings.local.json
+.claude/skills/design-taste-frontend/
+*-debug.log
+.env.local
+dist-e2e/
