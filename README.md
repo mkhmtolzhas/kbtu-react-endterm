@@ -7,7 +7,7 @@ day-by-day plan to catch up.
 
 KBTU React end-term project (individual).
 
-- **Live app:** _TODO — Vercel URL after the first deploy_
+- **Live app:** https://nextep-eight.vercel.app
 - **Repository:** _TODO — GitHub URL_
 
 ## Features
@@ -47,6 +47,9 @@ npm run dev                  # http://localhost:5173
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | Sender id from the web app config |
 | `VITE_FIREBASE_APP_ID` | Web app id |
 | `VITE_FIREBASE_USE_EMULATORS` | Optional. `true` connects to local Auth/Firestore emulators; works without real keys |
+
+Production uses the Firebase project `task6-react` (shared with earlier course tasks, which only use
+Authentication); Firestore lives in `nam5`.
 
 Without Firebase variables the app still runs for guests (catalog, schedule, seasons, device list); account
 features show a “Firebase is not configured” message.
@@ -198,6 +201,8 @@ requested page automatically when the connection comes back.
   guest merge, list filters, planner (including a hand-calculated reference scenario and a performance
   check), dashboard statistics, schedule/time-zone helpers, reminders, hooks and the catalog page.
 - 22 security-rules tests (`npm run test:rules`).
+- Quickstart scenarios V1–V23 executed with Playwright against the deployed HTTPS build (V21 against a local
+  production build, by publishing a second version while the page was open).
 
 ## Requirements checklist
 

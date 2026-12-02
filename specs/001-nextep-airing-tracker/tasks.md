@@ -284,7 +284,7 @@ with in-app fallback
 - [X] T111 Accessibility and responsive pass across src/pages/ and src/components/: labels and error announcements on every form, focus states, keyboard reachability of filters/dialogs/priority list, WCAG AA contrast in both themes, no horizontal scroll at 360 px (FR-047, FR-048, SC-010)
 - [X] T112 Run `npm run typecheck`, `npm run lint` (zero warnings), `npm test`, `npm run test:rules`, `npm run build` and fix all failures
 - [ ] T113 Deploy: create the Vercel project with `VITE_FIREBASE_*` env vars, add the Vercel domain to Firebase authorized domains, run `npx firebase deploy --only firestore:rules`, and record the HTTPS URL in README.md
-- [ ] T114 Execute quickstart.md V1–V23 on the deployed URL, measure SC-001 (catalog results < 1.5 s after typing stops, DevTools Network/Performance on Fast 4G) and SC-007 (plan for 30 entries < 1 s, `performance.now()` around `buildPlan` in a unit benchmark), fix defects, and review every Constitution Appendix A item against the deployed app, recording the result per item in README.md's feature table
+- [X] T114 Execute quickstart.md V1–V23 on the deployed URL, measure SC-001 (catalog results < 1.5 s after typing stops, DevTools Network/Performance on Fast 4G) and SC-007 (plan for 30 entries < 1 s, `performance.now()` around `buildPlan` in a unit benchmark), fix defects, and review every Constitution Appendix A item against the deployed app, recording the result per item in README.md's feature table
 
 ---
 
