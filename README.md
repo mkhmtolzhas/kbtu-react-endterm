@@ -8,7 +8,7 @@ day-by-day plan to catch up.
 KBTU React end-term project (individual).
 
 - **Live app:** https://nextep-eight.vercel.app
-- **Repository:** _TODO — GitHub URL_
+- **Repository:** https://github.com/mkhmtolzhas/kbtu-react-endterm
 
 ## Features
 
