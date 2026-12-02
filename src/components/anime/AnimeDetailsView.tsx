@@ -25,7 +25,7 @@ export function AnimeDetailsView({ anime, actions }: { anime: AnimeDetails; acti
         {anime.bannerImage && <img src={anime.bannerImage} alt="" className="size-full object-cover" />}
       </div>
       <div className="flex flex-col gap-6 sm:flex-row">
-        <img src={anime.coverImage.large} alt={`${anime.title.display} cover`} className="-mt-24 w-32 shrink-0 self-start rounded-xl border-4 border-bg shadow-card sm:-mt-28 sm:w-48" />
+        <img src={anime.coverImage.large} alt={`${anime.title.display} cover`} className="relative z-10 -mt-24 w-32 shrink-0 self-start rounded-xl border-4 border-bg shadow-card sm:-mt-28 sm:w-48" />
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <AiringStatusBadge status={anime.status} />

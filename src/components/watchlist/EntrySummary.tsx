@@ -19,7 +19,7 @@ export function EntrySummary({ anime }: { anime: AnimeSummary }) {
       {entry && (
         <>
           <span className="text-sm text-muted tabular-nums">
-            {entry.watched} / {anime.episodes ?? '?'} watched{maxWatchable(info) < 5000 && anime.status !== 'FINISHED' ? ` · ${maxWatchable(info)} aired` : ''}
+            {anime.episodes ? `${entry.watched} / ${anime.episodes}` : entry.watched} watched{maxWatchable(info) < 5000 && anime.status !== 'FINISHED' ? ` · ${maxWatchable(info)} aired` : ''}
           </span>
           <EpisodeStepper entry={entry} info={info} size="md" />
           <ReminderToggle entry={entry} />

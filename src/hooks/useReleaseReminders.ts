@@ -49,7 +49,9 @@ export function useReleaseReminders() {
     [setReminder],
   )
 
-  return { enabled: uid !== null, upcoming, released, permission, toggle, loading: airing.status === 'loading' && !airing.data }
+  const requestPermission = useCallback(async () => setPermission(await notifications.request()), [])
+
+  return { enabled: uid !== null, upcoming, released, permission, requestPermission, toggle, loading: airing.status === 'loading' && !airing.data }
 }
 
 /** Runs while the app is open: one timer to the nearest reminded release, then a notification (or toast). */

@@ -79,9 +79,24 @@ describe('anilistClient', () => {
     expect(result).toEqual({ data: { x: 'old' }, stale: true, savedAt: 7 })
   })
 
-  it('throws OfflineError when the network fails and nothing is cached', async () => {
+  it('throws ApiError (not offline) when fetch fails while the browser is online', async () => {
     fetchFn.mockRejectedValue(new TypeError('Failed to fetch'))
-    await expect(client.request(op, { id: 5 })).rejects.toBeInstanceOf(OfflineError)
+    await expect(client.request(op, { id: 5 })).rejects.toBeInstanceOf(ApiError)
+  })
+
+  it('throws OfflineError when fetch fails and the browser went offline', async () => {
+    let online = true
+    const flaky = createAnilistClient({
+      fetchFn: (async () => {
+        online = false
+        throw new TypeError('Failed to fetch')
+      }) as unknown as typeof fetch,
+      memory: createMemoryCache(),
+      persistent: persistent as unknown as Pick<PersistentCache, 'get' | 'put'>,
+      limiter: createRateLimiter({ capacity: 100 }),
+      isOnline: () => online,
+    })
+    await expect(flaky.request(op, { id: 55 })).rejects.toBeInstanceOf(OfflineError)
   })
 
   it('persists successful responses', async () => {

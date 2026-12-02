@@ -38,7 +38,7 @@ export function EntryRow({ entry, info, aired, behind, pending, onEdit, onDelete
           {behind > 0 && entry.status === 'watching' && <Badge tone="info">{behind} behind</Badge>}
         </div>
         <p className="text-xs text-muted">
-          {formatLabel(entry.snapshot)} · {entry.watched} / {total ?? '?'} watched{aired !== null && info.status !== 'FINISHED' ? ` · ${aired} aired` : ''}
+          {formatLabel(entry.snapshot)} · {total ? `${entry.watched} / ${total}` : entry.watched} watched{aired !== null && info.status !== 'FINISHED' ? ` · ${aired} aired` : ''}
           {entry.score !== null ? ` · ★ ${entry.score}/10` : ''}
         </p>
         <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-subtle" role="progressbar" aria-label="Progress" aria-valuenow={entry.watched} aria-valuemin={0} aria-valuemax={progressMax}>

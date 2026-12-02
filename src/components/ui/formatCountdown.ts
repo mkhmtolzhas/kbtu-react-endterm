@@ -1,6 +1,8 @@
 import type { Countdown } from '@/hooks/useCountdown'
 
 export function formatCountdown(c: Countdown): string {
-  const parts = c.days > 0 ? [`${c.days}d`, `${c.hours}h`, `${c.minutes}m`] : [`${c.hours}h`, `${String(c.minutes).padStart(2, '0')}m`, `${String(c.seconds).padStart(2, '0')}s`]
-  return parts.join(' ')
+  const pad = (n: number) => String(n).padStart(2, '0')
+  if (c.days > 0) return `${c.days}d ${c.hours}h ${pad(c.minutes)}m`
+  if (c.hours > 0) return `${c.hours}h ${pad(c.minutes)}m`
+  return `${c.minutes}m ${pad(c.seconds)}s`
 }

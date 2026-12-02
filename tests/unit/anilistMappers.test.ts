@@ -11,6 +11,11 @@ describe('anilist mappers', () => {
     expect(page.items[0].title.display).toBe('Frieren: Beyond Journey’s End')
   })
 
+  it('corrects lastPage when AniList over-reports it', () => {
+    const raw = { Page: { pageInfo: { total: 48, currentPage: 2, lastPage: 2, hasNextPage: false, perPage: 48 }, media: [] } }
+    expect(mapCatalogPage(catalogPageSchema.parse(raw)).lastPage).toBe(1)
+  })
+
   it('falls back to romaji, tolerates nulls and unknown enums', () => {
     const item = mapCatalogPage(catalogPageSchema.parse(rawCatalogPage)).items[1]
     expect(item.title.display).toBe('Romaji Only')

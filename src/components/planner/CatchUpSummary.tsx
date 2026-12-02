@@ -74,7 +74,7 @@ export function CatchUpSummary({ rows, result, weekdays }: { rows: Row[]; result
                     {r.entry.snapshot.title}
                   </Link>
                 </td>
-                <td className="px-3 py-2 text-right tabular-nums">{r.aired ?? '?'}</td>
+                <td className="px-3 py-2 text-right tabular-nums">{r.aired ?? '—'}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{r.entry.watched}</td>
                 <td className="px-3 py-2 text-right font-semibold tabular-nums">{r.behind}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{hours(r.minutesBehind)}</td>

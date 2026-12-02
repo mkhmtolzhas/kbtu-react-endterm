@@ -92,7 +92,12 @@ export function createAnilistClient({
     } catch (error) {
       if (isAbortError(error) || error instanceof NotFoundError) throw error
       if (error instanceof ApiError && error.status < 500) throw error
-      const reason = error instanceof RateLimitedError || error instanceof ApiError ? error : new OfflineError()
+      const reason =
+        error instanceof RateLimitedError || error instanceof ApiError
+          ? error
+          : isOnline()
+            ? new ApiError(0, 'The anime database is not responding right now. Try again in a moment.')
+            : new OfflineError()
       return fromPersistent<T>(key, reason)
     }
   }

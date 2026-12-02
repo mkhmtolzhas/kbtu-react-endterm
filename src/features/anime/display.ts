@@ -15,9 +15,16 @@ export function seasonLabel(anime: Pick<AnimeSummary, 'season' | 'seasonYear'>):
   return [anime.season ? SEASON_LABELS[anime.season] : null, anime.seasonYear].filter(Boolean).join(' ')
 }
 
-export function episodesLabel(anime: Pick<AnimeSummary, 'episodes' | 'duration'>): string {
-  const eps = anime.episodes ? `${anime.episodes} ep${anime.episodes === 1 ? '' : 's'}` : '? eps'
-  return anime.duration ? `${eps} × ${anime.duration} min` : eps
+/** Episode count, or "Ongoing" / "TBA eps" when AniList doesn't know it yet. */
+export function episodeCountLabel(anime: Pick<AnimeSummary, 'episodes' | 'status'>): string {
+  if (anime.episodes) return `${anime.episodes} ep${anime.episodes === 1 ? '' : 's'}`
+  return anime.status === 'RELEASING' || anime.status === 'HIATUS' ? 'Ongoing' : 'TBA eps'
+}
+
+export function episodesLabel(anime: Pick<AnimeSummary, 'episodes' | 'duration' | 'status'>): string {
+  const count = episodeCountLabel(anime)
+  if (!anime.duration) return count
+  return anime.episodes ? `${count} × ${anime.duration} min` : `${count} · ${anime.duration} min/ep`
 }
 
 export function scoreLabel(score: number | null): string | null {

@@ -31,11 +31,17 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globIgnores: ['**/noto-sans-jp-*.woff2'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/__\//],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/noto-sans-jp-'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'cjk-fonts', expiration: { maxEntries: 150, maxAgeSeconds: 365 * 24 * 60 * 60 } },
+          },
           {
             urlPattern: /^https:\/\/s4\.anilist\.co\/.*/i,
             handler: 'CacheFirst',

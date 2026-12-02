@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-e2e
+dev-dist
+.env
+.env.*
+!.env.example
+.claude
+.specify
+specs
+.firebase
+*.log

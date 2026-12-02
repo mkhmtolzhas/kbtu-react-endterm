@@ -27,7 +27,7 @@ function readConfig(): FirebaseOptions {
     messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
     appId: env.VITE_FIREBASE_APP_ID,
   }
-  if (useEmulators && !config.apiKey) return { apiKey: 'demo-key', projectId: 'demo-nextep', authDomain: 'localhost' }
+  if (useEmulators) return { apiKey: 'demo-key', projectId: 'demo-nextep', authDomain: 'localhost' }
   const required = { VITE_FIREBASE_API_KEY: config.apiKey, VITE_FIREBASE_PROJECT_ID: config.projectId, VITE_FIREBASE_APP_ID: config.appId }
   const missing = Object.entries(required).filter(([, v]) => !v).map(([k]) => k)
   if (missing.length) throw new FirebaseConfigError(missing)

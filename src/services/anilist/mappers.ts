@@ -58,12 +58,14 @@ export function mapDetails(raw: RawDetails): AnimeDetails {
 export function mapCatalogPage(raw: z.infer<typeof catalogPageSchema>): CatalogPageResult {
   const info = raw.Page.pageInfo
   const total = info.total ?? 0
+  const perPage = info.perPage ?? raw.Page.media.length
+  const fromTotal = perPage > 0 ? Math.max(1, Math.ceil(total / perPage)) : 1
   return {
     items: raw.Page.media.map(mapMedia),
     page: info.currentPage ?? 1,
-    perPage: info.perPage ?? raw.Page.media.length,
+    perPage,
     hasNextPage: info.hasNextPage ?? false,
-    lastPage: info.lastPage ?? 1,
+    lastPage: Math.min(info.lastPage ?? fromTotal, fromTotal),
     total,
     totalCapped: total >= 5000,
   }

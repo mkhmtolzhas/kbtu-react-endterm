@@ -1,12 +1,21 @@
 import { Link } from 'react-router'
+import { formatLocalDate, fromLocalDateKey } from '@/features/time/localDate'
 import { WATCH_STATUS_LABELS, type Activity, type WatchStatus } from '@/types'
 
-const ICONS: Record<Activity['type'], string> = {
-  episodeLogged: '▶',
-  statusChanged: '⇄',
-  planSaved: '🗓',
-  entryAdded: '+',
-  entryRemoved: '−',
+const ICON_PATHS: Record<Activity['type'], string> = {
+  episodeLogged: 'M8 5v14l11-7z',
+  statusChanged: 'M7 7h11l-3-3M17 17H6l3 3',
+  planSaved: 'M7 3v3M17 3v3M4 9h16M5 6h14v14H5z',
+  entryAdded: 'M12 5v14M5 12h14',
+  entryRemoved: 'M5 12h14',
+}
+
+function ActivityIcon({ type }: { type: Activity['type'] }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-3.5" fill={type === 'episodeLogged' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={ICON_PATHS[type]} />
+    </svg>
+  )
 }
 
 function statusLabel(value: string | undefined) {
@@ -16,11 +25,11 @@ function statusLabel(value: string | undefined) {
 function describe(a: Activity) {
   switch (a.type) {
     case 'episodeLogged':
-      return `Watched episode ${a.details.episode ?? '?'}`
+      return a.details.episode ? `Watched episode ${a.details.episode}` : 'Watched an episode'
     case 'statusChanged':
       return `Status: ${statusLabel(a.details.from)} → ${statusLabel(a.details.to)}`
     case 'planSaved':
-      return a.details.to && /^\d{4}-/.test(a.details.to) ? `Saved a catch-up plan (caught up by ${a.details.to})` : 'Saved a catch-up plan'
+      return a.details.to && /^\d{4}-\d{2}-\d{2}$/.test(a.details.to) ? `Saved a catch-up plan (caught up by ${formatLocalDate(fromLocalDateKey(a.details.to), { day: 'numeric', month: 'short' })})` : 'Saved a catch-up plan'
     case 'entryAdded':
       return `Added to list${a.details.to ? ` as ${statusLabel(a.details.to)?.toLowerCase()}` : ''}`
     case 'entryRemoved':
@@ -46,7 +55,7 @@ export function ActivityList({ items }: { items: Activity[] }) {
       {items.map((a) => (
         <li key={a.id} className="flex items-start gap-3 py-2.5">
           <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-subtle text-xs">
-            {ICONS[a.type]}
+            <ActivityIcon type={a.type} />
           </span>
           <div className="flex min-w-0 flex-col">
             <span className="text-sm">

@@ -1,10 +1,11 @@
 import { Link } from 'react-router'
+import { Button } from '@/components/ui/Button'
 import { Countdown } from '@/components/ui/Countdown'
 import { formatLocalDateTime } from '@/features/time/localDate'
 import { useReleaseReminders } from '@/hooks/useReleaseReminders'
 
 export function UpcomingReleases() {
-  const { enabled, upcoming, released, permission, loading } = useReleaseReminders()
+  const { enabled, upcoming, released, permission, requestPermission, loading } = useReleaseReminders()
   if (!enabled) return null
   return (
     <section className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4" aria-labelledby="upcoming-heading">
@@ -12,9 +13,15 @@ export function UpcomingReleases() {
         <h2 id="upcoming-heading" className="text-lg">
           Upcoming releases
         </h2>
-        <span className="text-xs text-muted">
-          {permission === 'granted' ? 'Browser notifications on while Nextep is open' : permission === 'default' ? 'Turn on a reminder to allow notifications' : 'In-app alerts only'}
-        </span>
+        {permission === 'default' ? (
+          <Button size="sm" variant="secondary" onClick={() => void requestPermission()}>
+            Enable notifications
+          </Button>
+        ) : (
+          <span className="text-xs text-muted">
+            {permission === 'granted' ? 'Browser notifications on while Nextep is open' : 'Notifications are blocked — in-app alerts only'}
+          </span>
+        )}
       </div>
       {released.length > 0 && (
         <ul className="flex flex-col gap-1.5" aria-label="Released since your last visit">

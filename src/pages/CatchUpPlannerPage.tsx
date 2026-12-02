@@ -43,7 +43,7 @@ export default function CatchUpPlannerPage() {
         </Button>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[20rem_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[20rem_1fr]">
         <aside className="flex flex-col gap-4">
           <PlannerSettingsForm key={`${plan.settings.dailyMinutes}-${plan.settings.weekdays.join()}`} settings={plan.settings} onApply={plan.setSettings} />
           <PriorityList items={plan.stats.map((s) => ({ animeId: s.entry.animeId, title: s.entry.snapshot.title, behind: s.behind }))} onMove={plan.reorder} />

@@ -10,7 +10,7 @@ export function AnimeGrid({ items, renderAction, renderBadge }: { items: AnimeSu
     <ul className={gridClass}>
       {items.map((anime) => (
         <li key={anime.id} className="flex">
-          <div className="w-full">
+          <div className="h-full w-full">
             <AnimeCard anime={anime} action={renderAction?.(anime)} badge={renderBadge?.(anime)} />
           </div>
         </li>

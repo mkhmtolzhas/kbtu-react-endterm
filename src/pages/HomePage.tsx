@@ -77,15 +77,29 @@ export default function HomePage() {
           </ul>
         )}
         {schedule.byDay && (
-          <ol className="grid grid-cols-7 gap-1 text-center" aria-label="Episodes per day this week">
-            {schedule.window.days.map((day) => (
-              <li key={day}>
-                <Link to="/schedule" className={`block rounded-lg px-1 py-2 text-xs ${day === todayKey ? 'bg-primary text-on-primary' : 'bg-subtle text-muted hover:text-text'}`}>
-                  <span className="block font-semibold">{formatLocalDate(fromLocalDateKey(day), { weekday: 'short' })}</span>
-                  <span className="tabular-nums">{schedule.byDay?.get(day)?.length ?? 0}</span>
-                </Link>
-              </li>
-            ))}
+          <ol className="grid grid-cols-7 gap-1 text-center" aria-label="Episodes airing each day this week">
+            {schedule.window.days.map((day) => {
+              const isToday = day === todayKey
+              const count = schedule.byDay?.get(day)?.length ?? 0
+              const date = fromLocalDateKey(day)
+              return (
+                <li key={day}>
+                  <Link
+                    to="/schedule"
+                    aria-current={isToday ? 'date' : undefined}
+                    aria-label={`${formatLocalDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}: ${count} episode${count === 1 ? '' : 's'}${isToday ? ' (today)' : ''}`}
+                    className={`flex h-full flex-col items-center gap-0.5 rounded-lg px-0.5 py-2 text-xs ${isToday ? 'bg-primary text-on-primary' : 'bg-subtle text-muted hover:text-text'}`}
+                  >
+                    <span className="font-semibold">
+                      {formatLocalDate(date, { weekday: 'short' })} <span className="hidden sm:inline">{date.getDate()}</span>
+                    </span>
+                    <span className="font-semibold sm:hidden">{date.getDate()}</span>
+                    <span className="whitespace-nowrap text-[10px] tabular-nums opacity-90 sm:text-xs">{count} eps</span>
+                    <span className={`text-[10px] font-medium uppercase tracking-wide ${isToday ? '' : 'invisible'}`}>Today</span>
+                  </Link>
+                </li>
+              )
+            })}
           </ol>
         )}
       </section>
