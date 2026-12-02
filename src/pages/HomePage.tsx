@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { AnimeGrid, AnimeGridSkeleton } from '@/components/anime/AnimeGrid'
 import { AiringSlotCard } from '@/components/schedule/AiringSlotCard'
 import { AddToListButton } from '@/components/watchlist/AddToListButton'
+import { UpcomingReleases } from '@/components/watchlist/UpcomingReleases'
 import { ButtonLink } from '@/components/ui/Button'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -20,7 +21,7 @@ export default function HomePage() {
   const todayKey = toLocalDateKey(now)
   const schedule = useWeeklySchedule(0)
   const trending = useTrendingThisSeason(season)
-  const { byId } = useWatchlist()
+  const { byId, mode, entries } = useWatchlist()
 
   const today = useMemo(() => schedule.byDay?.get(todayKey) ?? [], [schedule.byDay, todayKey])
   const mineToday = today.filter((s) => byId.has(s.anime.id))
@@ -86,6 +87,8 @@ export default function HomePage() {
           </ol>
         )}
       </section>
+
+      {mode === 'account' && entries.some((e) => e.reminder) && <UpcomingReleases />}
 
       <section className="flex flex-col gap-3" aria-labelledby="trending-heading">
         <div className="flex items-end justify-between gap-3">

@@ -8,6 +8,8 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EntryEditor } from '@/components/watchlist/EntryEditor'
 import { EntryRow } from '@/components/watchlist/EntryRow'
 import { ListFilters } from '@/components/watchlist/ListFilters'
+import { ReminderToggle } from '@/components/watchlist/ReminderToggle'
+import { UpcomingReleases } from '@/components/watchlist/UpcomingReleases'
 import { useFilteredWatchlist } from '@/hooks/useMyList'
 
 export default function MyListPage() {
@@ -44,6 +46,8 @@ export default function MyListPage() {
         </div>
       )}
 
+      {list.mode === 'account' && list.entries.some((e) => e.reminder) && <UpcomingReleases />}
+
       <ListFilters query={list.query} counts={list.counts} genres={list.genres} onChange={list.setQuery} />
 
       {list.status === 'error' && list.error ? (
@@ -74,6 +78,7 @@ export default function MyListPage() {
                 pending={list.pendingIds.has(entry.animeId)}
                 onEdit={() => setEditingId(entry.animeId)}
                 onDelete={() => setDeletingId(entry.animeId)}
+                extra={list.mode === 'account' ? <ReminderToggle entry={entry} /> : undefined}
               />
             )
           })}

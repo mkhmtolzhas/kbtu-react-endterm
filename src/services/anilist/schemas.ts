@@ -82,3 +82,7 @@ export const airingWindowSchema = z.object({
     ),
   }),
 })
+
+export const releasedBetweenSchema = z.object({
+  Page: z.object({ airingSchedules: z.array(z.object({ mediaId: z.number(), episode: z.number(), airingAt: z.number() })) }),
+})

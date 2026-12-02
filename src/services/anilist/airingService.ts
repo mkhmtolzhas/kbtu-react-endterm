@@ -1,6 +1,6 @@
 import { anilistClient, type Result } from './client'
-import { AIRING_FOR_IDS } from './queries'
-import { airingForIdsSchema } from './schemas'
+import { AIRING_FOR_IDS, RELEASED_BETWEEN } from './queries'
+import { airingForIdsSchema, releasedBetweenSchema } from './schemas'
 import { parseWith } from './catalogService'
 import type { AiringInfo } from './types'
 
@@ -33,5 +33,14 @@ export const airingService = {
       stale: results.some((r) => r.stale),
       savedAt: results.length ? Math.min(...results.map((r) => r.savedAt)) : Date.now(),
     }
+  },
+
+  /** Episodes of the given titles released in (from, to]. */
+  async getReleasedBetween(ids: Iterable<number>, from: number, to: number, signal?: AbortSignal): Promise<Result<{ animeId: number; episode: number; airingAt: number }[]>> {
+    const sorted = normaliseIds(ids)
+    if (!sorted.length) return { data: [], stale: false, savedAt: Date.now() }
+    const result = await anilistClient.request<unknown>(RELEASED_BETWEEN, { ids: sorted, from, to: to + 1 }, { signal })
+    const slots = parseWith(releasedBetweenSchema, result.data).Page.airingSchedules.map((s) => ({ animeId: s.mediaId, episode: s.episode, airingAt: s.airingAt }))
+    return { ...result, data: slots }
   },
 }

@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/Header'
 import { UserMenu } from '@/components/layout/UserMenu'
 import { OfflineIndicator } from '@/components/layout/OfflineIndicator'
 import { UpdatePrompt } from '@/components/layout/UpdatePrompt'
+import { ReminderRunner } from '@/components/layout/ReminderRunner'
 import { PageSpinner } from '@/components/ui/PageSpinner'
 import { Toaster } from '@/components/ui/Toaster'
 import { MergeGuestDialog } from '@/components/watchlist/MergeGuestDialog'
@@ -23,6 +24,7 @@ export function RootLayout() {
       <footer className="border-t border-border py-6 text-center text-xs text-muted">
         Anime data from <a className="underline" href="https://anilist.co" target="_blank" rel="noreferrer">AniList</a>. Nextep is a KBTU React end-term project.
       </footer>
+      <ReminderRunner />
       <OfflineIndicator />
       <MergeGuestDialog />
       <UpdatePrompt />

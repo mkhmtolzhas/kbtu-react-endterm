@@ -262,14 +262,14 @@ with in-app fallback
 
 ### Tests for User Story 7
 
-- [ ] T104 [P] [US7] Unit tests for reminder scheduling in tests/unit/reminders.test.ts (`nextReminder(entries, airing, now)` picks nearest future reminded release; `releasedSince(entries, airing, lastSeenAt, now)` lists releases while closed; non-reminded and finished shows ignored)
+- [X] T104 [P] [US7] Unit tests for reminder scheduling in tests/unit/reminders.test.ts (`nextReminder(entries, airing, now)` picks nearest future reminded release; `releasedSince(entries, airing, lastSeenAt, now)` lists releases while closed; non-reminded and finished shows ignored)
 
 ### Implementation for User Story 7
 
-- [ ] T105 [P] [US7] Implement `nextReminder` and `releasedSince` in src/features/reminders/reminders.ts and reminderStorage (localStorage `nextep:reminders:{uid}`, try/catch) in src/services/storage/reminderStorage.ts per data-model.md ReminderBookmark.lastSeenReleaseAt
-- [ ] T106 [US7] Implement `useReleaseReminders` in src/hooks/useReleaseReminders.ts: upcoming list, single `setTimeout` to the nearest release re-armed on fire/list change, `registration.showNotification` when permission granted else toast, `requestPermission` only from user action, `toggle(animeId)` via `useWatchlist().update` on data-model.md WatchlistEntry.reminder (FR-038–FR-040)
-- [ ] T107 [P] [US7] Build ReminderToggle.tsx (bell button, `aria-pressed`, permission hint when denied/unsupported) and UpcomingReleases.tsx (reminded titles by local air time with Countdown, "released" section) in src/components/watchlist/
-- [ ] T108 [US7] Mount a ReminderRunner (calls `useReleaseReminders` for signed-in users) in src/app/layouts/RootLayout.tsx, add ReminderToggle to EntryRow and AnimeDetailsPage for airing entries only when `mode === 'account'` (hidden for guests), and show UpcomingReleases on MyListPage and HomePage for signed-in users
+- [X] T105 [P] [US7] Implement `nextReminder` and `releasedSince` in src/features/reminders/reminders.ts and reminderStorage (localStorage `nextep:reminders:{uid}`, try/catch) in src/services/storage/reminderStorage.ts per data-model.md ReminderBookmark.lastSeenReleaseAt
+- [X] T106 [US7] Implement `useReleaseReminders` in src/hooks/useReleaseReminders.ts: upcoming list, single `setTimeout` to the nearest release re-armed on fire/list change, `registration.showNotification` when permission granted else toast, `requestPermission` only from user action, `toggle(animeId)` via `useWatchlist().update` on data-model.md WatchlistEntry.reminder (FR-038–FR-040)
+- [X] T107 [P] [US7] Build ReminderToggle.tsx (bell button, `aria-pressed`, permission hint when denied/unsupported) and UpcomingReleases.tsx (reminded titles by local air time with Countdown, "released" section) in src/components/watchlist/
+- [X] T108 [US7] Mount a ReminderRunner (calls `useReleaseReminders` for signed-in users) in src/app/layouts/RootLayout.tsx, add ReminderToggle to EntryRow and AnimeDetailsPage for airing entries only when `mode === 'account'` (hidden for guests), and show UpcomingReleases on MyListPage and HomePage for signed-in users
 
 **Checkpoint**: All seven stories complete
 

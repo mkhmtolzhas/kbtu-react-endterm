@@ -83,3 +83,14 @@ export const AIRING_WINDOW: Operation = {
 }
 ${ANIME_CARD}`,
 }
+
+export const RELEASED_BETWEEN: Operation = {
+  name: 'ReleasedBetween',
+  query: `query ReleasedBetween($ids: [Int], $from: Int, $to: Int) {
+  Page(perPage: 50) {
+    airingSchedules(mediaId_in: $ids, airingAt_greater: $from, airingAt_lesser: $to, sort: TIME_DESC) {
+      mediaId episode airingAt
+    }
+  }
+}`,
+}
