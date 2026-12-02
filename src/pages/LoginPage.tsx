@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { AuthCard } from '@/components/auth/AuthCard'
@@ -5,6 +6,7 @@ import { LoginForm } from '@/components/auth/LoginForm'
 import { useAuth } from '@/hooks/useAuth'
 
 export default function LoginPage() {
+  useDocumentTitle('Log in')
   const { logIn, pending, error, clearError, configured } = useAuth()
   const [params] = useSearchParams()
   const next = params.get('next')

@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimeGrid, AnimeGridSkeleton } from '@/components/anime/AnimeGrid'
@@ -16,6 +17,7 @@ import { useWatchlist } from '@/hooks/useWatchlist'
 import { SEASON_LABELS } from '@/types'
 
 export default function HomePage() {
+  useDocumentTitle(null)
   const [now] = useState(() => new Date())
   const [season] = useState(() => currentSeason(now))
   const todayKey = toLocalDateKey(now)
@@ -29,15 +31,15 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-10">
-      <section className="flex flex-col gap-4 rounded-3xl bg-primary px-6 py-10 text-on-primary sm:px-10">
+      <section className="flex flex-col gap-4 rounded-3xl border border-border bg-hero px-6 py-10 text-on-hero sm:px-10">
         <p className="text-sm font-medium uppercase tracking-widest opacity-80">{formatLocalDate(now, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-        <h1 className="max-w-2xl text-4xl leading-tight text-on-primary sm:text-5xl">Never lose track of what airs next.</h1>
+        <h1 className="max-w-2xl text-4xl leading-tight text-on-hero sm:text-5xl">Never lose track of what airs next.</h1>
         <p className="max-w-xl opacity-90">Your weekly schedule in your own timezone, live countdowns to the next episode, and a plan to catch up on everything you’re behind on.</p>
         <div className="flex flex-wrap gap-2">
-          <ButtonLink to="/schedule" className="bg-bg text-primary hover:bg-subtle" variant="secondary">
+          <ButtonLink to="/schedule" variant="primary" className="!bg-on-hero !text-hero hover:opacity-90">
             This week’s schedule
           </ButtonLink>
-          <ButtonLink to="/planner" variant="ghost" className="!text-on-primary ring-1 ring-on-primary/50 hover:!bg-on-primary/10">
+          <ButtonLink to="/planner" variant="ghost" className="!text-on-hero ring-1 ring-on-hero/50 hover:!bg-on-hero/10">
             Plan my catch-up
           </ButtonLink>
         </div>

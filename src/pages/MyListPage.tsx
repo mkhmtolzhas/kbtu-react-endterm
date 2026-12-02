@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -13,6 +14,7 @@ import { UpcomingReleases } from '@/components/watchlist/UpcomingReleases'
 import { useFilteredWatchlist } from '@/hooks/useMyList'
 
 export default function MyListPage() {
+  useDocumentTitle('My list')
   const list = useFilteredWatchlist()
   const [editingId, setEditingId] = useState<number | null>(null)
   const [deletingId, setDeletingId] = useState<number | null>(null)

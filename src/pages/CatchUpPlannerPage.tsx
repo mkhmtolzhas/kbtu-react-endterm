@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { CatchUpSummary } from '@/components/planner/CatchUpSummary'
 import { PlanCalendar } from '@/components/planner/PlanCalendar'
 import { PlannerSettingsForm } from '@/components/planner/PlannerSettingsForm'
@@ -10,6 +11,7 @@ import { toLocalDateKey } from '@/features/time/localDate'
 import { useCatchUpPlan } from '@/hooks/useCatchUpPlan'
 
 export default function CatchUpPlannerPage() {
+  useDocumentTitle('Catch-up planner')
   const plan = useCatchUpPlan()
 
   if (plan.error && !plan.result) return <ErrorState error={plan.error} onRetry={plan.retry} />

@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { ActivityList } from '@/components/profile/ActivityList'
 import { DisplayNameForm } from '@/components/profile/DisplayNameForm'
 import { ErrorState } from '@/components/ui/ErrorState'
@@ -7,6 +8,7 @@ import { useProfile } from '@/hooks/useProfile'
 import { useWatchlist } from '@/hooks/useWatchlist'
 
 export default function ProfilePage() {
+  useDocumentTitle('Profile')
   const { user, profile, rename, saving } = useProfile()
   const activity = useActivity()
   const { entries } = useWatchlist()

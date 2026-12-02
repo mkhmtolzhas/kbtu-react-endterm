@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { OfflineNotice } from '@/components/layout/OfflineNotice'
@@ -5,6 +6,7 @@ import { safeNext } from '@/features/auth/validation'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 
 export default function OfflinePage() {
+  useDocumentTitle('Offline')
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const online = useOnlineStatus()

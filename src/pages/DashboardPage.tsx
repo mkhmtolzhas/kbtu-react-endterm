@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Breakdown } from '@/components/dashboard/Breakdown'
 import { StatTile } from '@/components/dashboard/StatTile'
 import { ButtonLink } from '@/components/ui/Button'
@@ -8,6 +9,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useDashboardStats } from '@/hooks/useDashboardStats'
 
 export default function DashboardPage() {
+  useDocumentTitle('Dashboard')
   const { user } = useAuth()
   const dashboard = useDashboardStats()
 

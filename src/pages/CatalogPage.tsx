@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useCallback, useEffect } from 'react'
 import { AnimeGrid, AnimeGridSkeleton } from '@/components/anime/AnimeGrid'
 import { CatalogFilters } from '@/components/anime/CatalogFilters'
@@ -19,6 +20,7 @@ export default function CatalogPage() {
   const commitSearch = useCallback((search: string) => update({ search }), [update])
   const [searchText, setSearchText] = useSearchInput(query.search, commitSearch)
   const { data, error, status, stale, savedAt, refetch } = useAnimeSearch(query)
+  useDocumentTitle(query.search ? `“${query.search}” in catalog` : 'Catalog')
 
   useEffect(() => {
     if (status === 'success' && data && data.items.length === 0 && query.page > 1 && data.lastPage < query.page) {

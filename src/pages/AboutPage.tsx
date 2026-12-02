@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Link } from 'react-router'
 
 const FEATURES = [
@@ -11,6 +12,7 @@ const FEATURES = [
 ] as const
 
 export default function AboutPage() {
+  useDocumentTitle('About')
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-6">
       <h1 className="text-4xl">About Nextep</h1>

@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import { AnimeGrid, AnimeGridSkeleton } from '@/components/anime/AnimeGrid'
@@ -20,6 +21,7 @@ export default function SeasonalChartPage() {
   const routeKey = `${params.year}/${params.season}`
   const page = pageState.key === routeKey ? pageState.page : 1
   const { data, error, refetch, stale, savedAt, status } = useSeason(selected, page)
+  useDocumentTitle(selected ? `${SEASON_LABELS[selected.season]} ${selected.year}` : 'Season not found')
 
   if (!selected) return <NotFoundState title="Season not found" message="Use a link like /seasons/2026/fall." backTo="/seasons" backLabel="Current season" />
 

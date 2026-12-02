@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useEffect } from 'react'
 import { useParams } from 'react-router'
 import { AnimeDetailsView } from '@/components/anime/AnimeDetailsView'
@@ -29,6 +30,7 @@ function DetailsSkeleton() {
 export default function AnimeDetailsPage() {
   const { id } = useParams()
   const { data, error, stale, savedAt, refetch } = useAnimeDetails(id)
+  useDocumentTitle(data?.title.display ?? (error ? 'Title not found' : 'Loading…'))
   const { refreshSnapshot } = useWatchlist()
 
   useEffect(() => {

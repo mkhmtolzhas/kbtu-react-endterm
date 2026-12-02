@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useMemo, useState } from 'react'
 import { WeekGrid } from '@/components/schedule/WeekGrid'
 import { Button } from '@/components/ui/Button'
@@ -11,6 +12,7 @@ import { useWatchlist } from '@/hooks/useWatchlist'
 import type { AiringSlot } from '@/types'
 
 export default function WeeklySchedulePage() {
+  useDocumentTitle('Weekly schedule')
   const { query, setQuery } = useScheduleParams()
   const schedule = useWeeklySchedule(query.week)
   const { byId } = useWatchlist()

@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { AuthCard } from '@/components/auth/AuthCard'
@@ -6,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useWatchlist } from '@/hooks/useWatchlist'
 
 export default function SignupPage() {
+  useDocumentTitle('Sign up')
   const { signUp, pending, error, clearError, configured } = useAuth()
   const { mode, entries } = useWatchlist()
   const [params] = useSearchParams()

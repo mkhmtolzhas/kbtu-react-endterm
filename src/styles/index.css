@@ -23,6 +23,8 @@
   --color-danger-soft: var(--nx-danger-soft);
   --color-info-soft: var(--nx-info-soft);
   --shadow-card: var(--nx-shadow);
+  --color-hero: var(--nx-hero);
+  --color-on-hero: var(--nx-on-hero);
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Roboto Slab Variable', ui-serif, Georgia, serif;
 }
