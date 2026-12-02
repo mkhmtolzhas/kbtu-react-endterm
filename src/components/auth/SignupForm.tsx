@@ -7,11 +7,13 @@ import { FormError } from './FormError'
 
 interface SignupFormProps {
   pending: boolean
+  /** Another sign-in method is in progress. */
+  disabled?: boolean
   serverError: string | null
   onSubmit: (values: SignupValues) => void
 }
 
-export function SignupForm({ pending, serverError, onSubmit }: SignupFormProps) {
+export function SignupForm({ pending, disabled = false, serverError, onSubmit }: SignupFormProps) {
   const [values, setValues] = useState<SignupValues>({ email: '', displayName: '', password: '', confirmPassword: '' })
   const [errors, setErrors] = useState<FieldErrors<SignupValues>>({})
   const [submitted, setSubmitted] = useState(false)
@@ -64,7 +66,7 @@ export function SignupForm({ pending, serverError, onSubmit }: SignupFormProps) 
         }
       />
       <Field id="signup-confirmPassword" label="Confirm password" type="password" autoComplete="new-password" required value={values.confirmPassword} onChange={change('confirmPassword')} error={errors.confirmPassword} />
-      <Button type="submit" loading={pending} className="mt-2">
+      <Button type="submit" loading={pending} disabled={disabled} className="mt-2">
         Create account
       </Button>
     </form>

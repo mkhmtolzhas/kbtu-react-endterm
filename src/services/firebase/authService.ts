@@ -1,13 +1,15 @@
 import {
+  GoogleAuthProvider,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile,
   type User,
 } from 'firebase/auth'
 import { FirebaseConfigError, getFirebase } from './app'
-import { createProfile } from './profileRepository'
+import { createProfile, ensureProfile } from './profileRepository'
 
 export interface AuthUser {
   uid: string
@@ -26,13 +28,33 @@ const MESSAGES: Record<string, string> = {
   'auth/user-disabled': 'This account has been disabled.',
   'auth/too-many-requests': 'Too many attempts. Wait a minute and try again.',
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
+  'auth/popup-blocked': 'The browser blocked the Google sign-in window. Allow pop-ups for this site and try again.',
+  'auth/account-exists-with-different-credential': 'This email is already registered with a password. Log in with your email and password.',
+  'auth/operation-not-allowed': 'Google sign-in is not enabled for this app yet.',
+  'auth/unauthorized-domain': 'Google sign-in is not allowed on this domain.',
+}
+
+const CANCELLED = new Set(['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'])
+
+function errorCode(error: unknown): string {
+  return typeof error === 'object' && error && 'code' in error ? String((error as { code: unknown }).code) : ''
+}
+
+/** The user closed or replaced the Google window: not an error worth showing. */
+export function isAuthCancelled(error: unknown): boolean {
+  return CANCELLED.has(errorCode(error))
+}
+
+/** Profile name for an account created through Google: its name, else the email's local part, within the 1–40 limit. */
+export function profileNameFrom(displayName: string | null | undefined, email: string | null | undefined): string {
+  const name = (displayName ?? '').trim() || (email ?? '').split('@')[0].trim() || 'Nextep user'
+  return name.slice(0, 40).trim()
 }
 
 /** Firebase errors → short, non-technical messages. */
 export function authErrorMessage(error: unknown): string {
   if (error instanceof FirebaseConfigError) return 'Accounts are unavailable: Firebase is not configured for this build.'
-  const code = typeof error === 'object' && error && 'code' in error ? String((error as { code: unknown }).code) : ''
-  return MESSAGES[code] ?? 'Something went wrong. Please try again.'
+  return MESSAGES[errorCode(error)] ?? 'Something went wrong. Please try again.'
 }
 
 export function toAuthUser(user: User): AuthUser {
@@ -66,6 +88,21 @@ export const authService = {
   async logIn(email: string, password: string): Promise<AuthUser> {
     const { auth } = getFirebase()
     const credential = await signInWithEmailAndPassword(auth, email.trim(), password)
+    return toAuthUser(credential.user)
+  },
+
+  /** Google account in a popup; the first sign-in also creates users/{uid}. */
+  async logInWithGoogle(): Promise<AuthUser> {
+    const { auth } = getFirebase()
+    const provider = new GoogleAuthProvider()
+    provider.setCustomParameters({ prompt: 'select_account' })
+    const credential = await signInWithPopup(auth, provider)
+    const { uid, email, displayName } = credential.user
+    try {
+      await ensureProfile(uid, email ?? '', profileNameFrom(displayName, email))
+    } catch {
+      // the profile page creates it on the first name change; signing in must not fail because of it
+    }
     return toAuthUser(credential.user)
   },
 

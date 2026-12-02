@@ -57,7 +57,7 @@ features show a “Firebase is not configured” message.
 ### Firebase project setup
 
 1. Create a Firebase project and a **Web app**; copy its config into `.env.local`.
-2. Authentication → Sign-in method → enable **Email/Password**.
+2. Authentication → Sign-in method → enable **Email/Password** and **Google** (pick a support email).
 3. Firestore → create a database in production mode.
 4. Authentication → Settings → Authorized domains → add `localhost` and the Vercel domain.
 5. Deploy the security rules: `npx firebase use --add <project-id>` then `npx firebase deploy --only firestore:rules`.
@@ -120,8 +120,10 @@ styles/       design tokens (KBTU navy, light + dark) and Tailwind entry
 
 ### State
 
-- **AuthContext** — reactive Firebase auth state (`loading | signedIn | signedOut`), signup/login/logout with
-  pending and error state; an unexpected sign-out is reported as an ended session.
+- **AuthContext** — reactive Firebase auth state (`loading | signedIn | signedOut`), signup/login/logout and
+  “Continue with Google” (popup) with pending and error state; an unexpected sign-out is reported as an ended
+  session. The first Google sign-in creates the `users/{uid}` profile from the Google name; closing the popup is
+  not shown as an error.
 - **WatchlistContext** — one shared watchlist with the same API for guests (localStorage repository) and
   accounts (Firestore repository with a live `onSnapshot` subscription).
 - **ThemeContext** and **ToastContext** for UI-wide state. Everything else (forms, dialogs) stays local.
@@ -197,9 +199,10 @@ requested page automatically when the connection comes back.
 
 ## Testing
 
-- 145 Vitest tests: request pipeline, caches, rate limiter, URL mapping, mappers, transitions, validation,
+- 154 Vitest tests: request pipeline, caches, rate limiter, URL mapping, mappers, transitions, validation,
   guest merge, list filters, planner (including a hand-calculated reference scenario and a performance
-  check), dashboard statistics, schedule/time-zone helpers, reminders, hooks and the catalog page.
+  check), dashboard statistics, schedule/time-zone helpers, reminders, Google sign-in helpers, hooks, the catalog and auth
+  pages.
 - 22 security-rules tests (`npm run test:rules`).
 - Quickstart scenarios V1–V23 executed with Playwright against the deployed HTTPS build (V21 against a local
   production build, by publishing a second version while the page was open).
@@ -217,6 +220,7 @@ requested page automatically when the connection comes back.
 | Business operation | Catch-up planner (`features/planner`) |
 | Debounce, dedupe, stale-response protection | `useDebounce`, `useQuery`, `client.ts` |
 | Firebase auth, signup rules, persistent session, Context | `AuthContext`, `features/auth/validation.ts` |
+| Google sign-in (OAuth) | `authService.logInWithGoogle`, `useGoogleSignIn`, `GoogleSignIn` |
 | User data in Firestore, server-side security | `firestore.rules`, `tests/rules` |
 | Guest local data + merge | `guestWatchlistStorage`, `MergeGuestDialog` |
 | Profile + personal activity | `ProfilePage` |

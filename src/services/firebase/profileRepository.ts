@@ -9,6 +9,14 @@ export async function createProfile(uid: string, email: string, displayName: str
   await setDoc(doc(db, 'users', uid), { email, displayName, createdAt: serverTimestamp() })
 }
 
+/** Creates users/{uid} on the first sign-in through a provider; an existing profile is left untouched. */
+export async function ensureProfile(uid: string, email: string, displayName: string): Promise<void> {
+  const { db } = getFirebase()
+  const ref = doc(db, 'users', uid)
+  const snap = await getDoc(ref)
+  if (!snap.exists()) await setDoc(ref, { email, displayName, createdAt: serverTimestamp() })
+}
+
 export async function getProfile(uid: string): Promise<UserProfile | null> {
   const { db } = getFirebase()
   const snap = await getDoc(doc(db, 'users', uid))
